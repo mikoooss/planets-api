@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+body{
+        background-color: #0A0225;
+        color: white;
+ 
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgb(218, 218, 218);
+    padding: 10px;
+}
+
+
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 10%;
+}
+.texts{
+    display: flex;
+    flex-direction: column;
+}
+.bottom{
+    display: flex;
+    gap: 20px;
+    margin-left: 300px;
+}
+
+.box{
+    border: 1px solid white;
+    width: 250px;
+    height: 150px;
+    padding: 10px;
+}
+.ov {
+    background-color: rgb(131, 70, 159);
+    color: white;
+    border: 1px solid white;
+}
+.in {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+}
+.su {
+    background-color: transparent;
+    color: white;
+    border: 0.5px solid white;
+}
+button{
+    width: 500px;
+    height: 50px;
+    
+}
+.three {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+nav {
+    display: flex;
+    gap: 100px;
+    text-transform: uppercase;
+}
+</style>
+<body>
+    <header>
+        <h1>THE PLANETS</h1>
+        <nav>
+            <p class="first">Mercury</p>
+            <p class="second">Venus</p>
+            <p class="third">Earth</p>
+            <p class="fourth">Mars</p>
+            <p class="fifth">Jupiter</p>
+            <p class="sixth">Saturn</p>
+            <p class="seventh">Urans</p>
+            <p class="eight">Neptune</p>
+            </nav>
+    </header>
+
+    <div class="container">
+        <div class="photo">
+             <img src="photo.png" style="width: 500px; height: 500px; border-radius: 100%;">
+        </div>
+       
+        <div class="texts">
+        <h1 class="planet">Earth</h1>
+        <p>Lorem ipsum dolor sit amet consectetur <br>adipisicing elit. Reiciendis, laborum officiis <br> maiores quam accusantium sed saepe. Natus commodi animi non.</p>
+
+        <div class="three">
+            <button class="ov">Overview</button>
+            <button class="in">Internal structure</button>
+            <button class="su">Surface geology</button>
+        </div>
+        </div>
+ </div>
+    <div class="bottom">
+        <div class="box">
+            <p class= "text1"></p>rotation time</p>
+        </div>
+
+           <div class="box">
+            <p class= "text2">rotation time</p>
+        </div>
+
+           <div class="box">
+            <p class= "text3">rotation time</p>
+        </div>
+
+           <div class="box">
+            <p class= "text4">rotation time</p>
+        </div>
+
+    </div>
+   <script>
+    const mercury = document.querySelector('.first')
+    const venus = document.querySelector('.second')
+    const earth = document.querySelector('.third')
+    const mars = document.querySelector('.fourth')
+    const jupiter = document.querySelector('.fifth')
+    const saturn = document.querySelector('.sixth')
+    const uranus = document.querySelector('.seventh')
+    const neptune = document.querySelector('.eight')
+    const img = document.querySelector('img')
+    const planetName = document.querySelector('.planet')
+    const boxName = document.querySelectorAll('.box')
+    const url = "./data.json" 
+    const text1 = document.querySelector('.text1');
+    const text2 = document.querySelector('.text2');
+    const text3 = document.querySelector('.text3');
+    const text4 = document.querySelector('.text4');
+    
+
+    mercury.addEventListener('click', async function() {
+        const data = await fetch(url)
+        const response = await data.json()
+        img.src = response[0].images.planet
+        planetName.textContent = response[0].name
+        
+        text1.innerText= `${response[0].rotation}`; 
+        text2.innerText= `${response[0].rotation}`;
+        text3.innerText= `${response[0].rotation}`;
+        text4.innerText= `${response[0].rotation}`;
+    })
+
+    venus.addEventListener('click', async function() {
+        const data = await fetch(url)
+        const response = await data.json()
+        img.src = response[1].images.planet
+        planetName.textContent = response[1].name
+        text1.innerText= `${response[1].rotation}`; 
+        text2.innerText= `${response[1].rotation}`;
+        text3.innerText= `${response[1].rotation}`;
+        text4.innerText= `${response[1].rotation}`;
+    })
+
+    earth.addEventListener('click', async function() {
+        const data = await fetch(url)
+        const response = await data.json()
+        img.src = response[2].images.planet
+        planetName.textContent = response[2].name
+        text1.innerText= `${response[2].rotation}`; 
+        text2.innerText= `${response[2].rotation}`;
+        text3.innerText= `${response[2].rotation}`;
+        text4.innerText= `${response[2].rotation}`; 
+    })
+
+    mars.addEventListener('click', async function() {
+        const data = await fetch(url)
+        const response = await data.json()
+        img.src = response[3].images.planet
+        planetName.textContent = response[3].name
+        text1.innerText= `${response[3].rotation}`; 
+        text2.innerText= `${response[3].rotation}`;
+        text3.innerText= `${response[3].rotation}`;
+        text4.innerText= `${response[3].rotation}`; 
+    })
+
+    jupiter.addEventListener('click', async function() {
+        const data = await fetch(url)
+        const response = await data.json()
+        img.src = response[4].images.planet
+        planetName.textContent = response[4].name
+        text1.innerText= `${response[4].rotation}`; 
+        text2.innerText= `${response[4].rotation}`;
+        text3.innerText= `${response[4].rotation}`;
+        text4.innerText= `${response[4].rotation}`; 
+    })
+
+    saturn.addEventListener('click', async function() {
+        const data = await fetch(url)
+        const response = await data.json()
+        img.src = response[5].images.planet
+        planetName.textContent = response[5].name
+        text1.innerText= `${response[5].rotation}`; 
+        text2.innerText= `${response[5].rotation}`;
+        text3.innerText= `${response[5].rotation}`;
+        text4.innerText= `${response[5].rotation}`;
+    })
+
+    uranus.addEventListener('click', async function() {
+        const data = await fetch(url)
+        const response = await data.json()
+        img.src = response[6].images.planet
+        planetName.textContent = response[6].name
+        text1.innerText= `${response[6].rotation}`; 
+        text2.innerText= `${response[6].rotation}`;
+        text3.innerText= `${response[6].rotation}`;
+        text4.innerText= `${response[6].rotation}`; 
+    })
+
+    neptune.addEventListener('click', async function() {
+        const data = await fetch(url)
+        const response = await data.json()
+        img.src = response[7].images.planet
+        planetName.textContent = response[7].name
+       text1.innerText= `${response[7].rotation}`; 
+        text2.innerText= `${response[7].rotation}`;
+        text3.innerText= `${response[7].rotation}`;
+        text4.innerText= `${response[7].rotation}`; 
+    })
+   </script>
+</body>
+</html>
